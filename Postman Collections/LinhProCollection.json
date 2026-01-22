@@ -1,0 +1,633 @@
+{
+	"info": {
+		"_postman_id": "004c0756-a139-4a02-b7ec-59226a1d0647",
+		"name": "Lan 1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Bài 1",
+			"item": [
+				{
+					"name": "1.1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "64760846-e466-469a-b49d-00c1cf87f9be",
+								"exec": [
+									"//Kiểm tra trong response có trả ra token\r",
+									"let jsonData = pm.response.json()\r",
+									"\r",
+									"pm.test(\"Token is exit\", function(){\r",
+									"    pm.expect(jsonData).to.have.property('token')\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "3320ade7-8cd8-413d-8eba-e8bdb5680450",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"eve.holt@reqres.in\",\r\n \"password\": \"cityslicka\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "1.2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "25de7bb2-cda8-456d-a219-6c44be259eec",
+								"exec": [
+									"//Kiểm tra trong response có trả ra token\r",
+									"let jsonData = pm.response.json()\r",
+									"\r",
+									"pm.test(\"Token is\", function(){\r",
+									"    pm.expect(jsonData).to.have.property('token')\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "562883d4-6204-43ec-8ec0-103255ab8c06",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"eve.holt@reqres.in\",\r\n \"password\": \"cityslicka\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "1.3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "25de7bb2-cda8-456d-a219-6c44be259eec",
+								"exec": [
+									"//Kiểm tra token có đúng là ‘QpwL5tke4Pnpja7X4’ hay không?\r",
+									"let jsonData = pm.response.json()\r",
+									"const tokenEnv = \"QpwL5tke4Pnpja7X4\"\r",
+									"\r",
+									"pm.test(\"Token is\", function(){\r",
+									"    pm.expect(jsonData.token).to.eql(tokenEnv)\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "60f18a30-f7f2-4147-8d5c-a1c5c3ced034",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"eve.holt@reqres.in\",\r\n \"password\": \"cityslicka\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				}
+			],
+			"id": "68e4b5e9-2933-44f2-ac5a-9c6ae42e01f0"
+		},
+		{
+			"name": "Bài 2",
+			"item": [
+				{
+					"name": "2.1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1f446c47-1ffc-4813-bd07-20adfc7f26c9",
+								"exec": [
+									"// Kiểm tra token có trả ra value mong muốn không - áp dụng csv với 3 biến như bảng để làm\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"let expToken = pm.variables.get(\"expectedToken\")\r",
+									"console.log(expToken)\r",
+									"\r",
+									"pm.test(\"Token value is correct\", function(){\r",
+									"    pm.expect(jsonData.token).to.eql(expToken)\r",
+									"})\r",
+									"\r",
+									"// let jsonData = pm.response.json();\r",
+									"// //Kiểm tra token có đúng giá trị trong file khôngư\r",
+									"// pm.test(\"Token value is correct\", function(){\r",
+									"//     pm.expect(jsonData.token).to.eql(pm.variables.get(\"expectedToken\"))\r",
+									"// })"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f0f27209-19c2-4e92-abe1-aad1ca910a7c",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "064e2646-15c8-4db5-a875-b1c0107007d7",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{tokenEnv}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"{{userLogin}}\",\r\n \"password\": \"{{pass}}\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "2.2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1f446c47-1ffc-4813-bd07-20adfc7f26c9",
+								"exec": [
+									"// Kiểm tra token có trả ra value mong muốn không - áp dụng csv với 3 biến như bảng để làm\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"let expToken = pm.variables.get(\"expectedToken\")\r",
+									"console.log(expToken)\r",
+									"\r",
+									"pm.test(\"Token value is correct\", function(){\r",
+									"    pm.expect(jsonData.token).to.eql(expToken)\r",
+									"})\r",
+									"\r",
+									"// let jsonData = pm.response.json();\r",
+									"// //Kiểm tra token có đúng giá trị trong file khôngư\r",
+									"// pm.test(\"Token value is correct\", function(){\r",
+									"//     pm.expect(jsonData.token).to.eql(pm.variables.get(\"expectedToken\"))\r",
+									"// })"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f0f27209-19c2-4e92-abe1-aad1ca910a7c",
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "e5036994-725d-4087-bf90-cc33a0eb26fd",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{tokenEnv}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"{{userLogin}}\",\r\n \"password\": \"{{pass}}\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				},
+				{
+					"name": "2.3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1f446c47-1ffc-4813-bd07-20adfc7f26c9",
+								"exec": [
+									"//Kiểm tra token có trả ra value mong muốn không - không áp dụng csv, dùng vòng lặp kết hợp mảng (interation)\r",
+									"\r",
+									"\r",
+									"pm.test(\"Verify token matches expect token\", function(){\r",
+									"    let response = pm.response.json();\r",
+									"    let actualToken = response.token;\r",
+									"\r",
+									"    // lấy token mong đợi từ biến môi trường\r",
+									"    let expectedToken = pm.environment.get(\"expectedToken\")\r",
+									"\r",
+									"    // Log để kiểm tra\r",
+									"    console.log(\"actual Token: \", actualToken);\r",
+									"    console.log(\"expected Token:\", expectedToken)\r",
+									"    pm.expect(actualToken).to.eql(expectedToken);\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "f0f27209-19c2-4e92-abe1-aad1ca910a7c",
+								"exec": [
+									"let users = [\r",
+									"    { userLogin: \"george.bluth@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X1\" },\r",
+									"    { userLogin: \"janet.weaver@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X2\" },\r",
+									"    { userLogin: \"emma.wong@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X3\" },\r",
+									"    { userLogin: \"eve.holt@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X4\" },\r",
+									"    { userLogin: \"charles.morris@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X5\" },\r",
+									"    { userLogin: \"tracey.ramos@reqres.in\", pass: \"cityslicka\", expectedToken: \"QpwL5tke4Pnpja7X6\" }\r",
+									"];\r",
+									"//lấy chỉ số vòng lặp hiện tại\r",
+									"let iterationIndex = pm.info.iteration;\r",
+									"// lấy thông tin user hiện tại\r",
+									"let currentUser = users[iterationIndex]\r",
+									"// lưu thông tin vào biến môi trường\r",
+									"\r",
+									"pm.environment.set(\"userLogin\", currentUser.userLogin);\r",
+									"pm.environment.set(\"pass\", currentUser.pass);\r",
+									"pm.environment.set(\"expecedToken\", currentUser.expectedToken)\r",
+									"\r",
+									"console.log(\"currentUser: \", currentUser);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "6ff25e66-f3cc-4558-bcb0-899d0e21693b",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{tokenEnv}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"email\": \"{{userLogin}}\",\r\n \"password\": \"{{pass}}\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/login"
+					},
+					"response": []
+				}
+			],
+			"id": "20cb7a6b-efed-40c6-af49-0ca70082a739"
+		},
+		{
+			"name": "Bài 3",
+			"item": [
+				{
+					"name": "3.1",
+					"id": "5384c9f5-259e-488e-8cf9-4663264aa799",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "3.2",
+					"id": "45bb77cc-de0f-4300-9ce6-55136e84dba1",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "3.3",
+					"id": "a74b273d-d458-47a4-93bb-b4703207ed91",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			],
+			"id": "e3a5934e-40d2-4282-845a-312118923f39"
+		},
+		{
+			"name": "Bài 4",
+			"item": [
+				{
+					"name": "4.1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "52c8bf1b-177d-41c8-b00e-c22626a0cfd4",
+								"exec": [
+									"// Tạo mới user ngẫu nhiên mà không cần verify gì cả"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "3f568274-5d60-4bec-a73d-544e3fb8ebcd",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n\"name\": \"{{}}\", // tên user - not required\r\n\"job\": \"leader\" // nghề nghiệp user - not required\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/users"
+					},
+					"response": []
+				},
+				{
+					"name": "4.2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "52c8bf1b-177d-41c8-b00e-c22626a0cfd4",
+								"exec": [
+									"// Tạo mới user ngẫu nhiên và verify được name, job trả ra đúng, id và createdAt khác null\r",
+									"\r",
+									"let "
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "09858a12-ae8c-4b71-8cc0-b5633c6db3b5",
+								"exec": [
+									"pm.environment.set(\"rdName1\", pm.variables.replaceIn('{{$randomFirstName}}'))\r",
+									"pm.environment.set(\"rdJob1\",pm.variables.replaceIn('$randomJob'))"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "95bdb5c8-fa3f-4c7e-9aad-68b8f1df87d5",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n\"name\": \"{{rdName1}}\", // tên user - not required\r\n\"job\": \"{{rdJob1}}\" // nghề nghiệp user - not required\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/users"
+					},
+					"response": []
+				},
+				{
+					"name": "4.3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "52c8bf1b-177d-41c8-b00e-c22626a0cfd4",
+								"exec": [
+									"// Tạo mới user ngẫu nhiên, lấy ra createdAt, chuyển nó về giờ theo múi giờ VN, sau đó so sánh nó <= time hiện tại của VN (vì khi api chạy có thể có độ trễ nên cần so sánh <=)\r",
+									"\r",
+									"let jsonData = pm.response.json();\r",
+									"let rpDate = new Date(jsonData.createdAt);\r",
+									"let crDate = new Date();\r",
+									"\r",
+									"let rpDateInVN = new Date(rpDate.toLocaleString(\"em-US\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\r",
+									"let crDateInVN = new Date(crDate.toLocaleString(\"en-US\", {timeZone: \"Asia/Ho_Chi_Minh\"}));\r",
+									"\r",
+									"pm.test(\"Creat date is correct\", function(){\r",
+									"    pm.expect(rpDateInVN <= crDateInVN).to.be.true;\r",
+									"})"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "b805f739-a304-457a-9f1b-37e0d6026d6e",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-api-key",
+								"value": "reqres_f16ef8e5ea3345038ea2cc55d94b7b34",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n\"name\": \"{{}}\", // tên user - not required\r\n\"job\": \"leader\" // nghề nghiệp user - not required\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "https://reqres.in/api/users"
+					},
+					"response": []
+				}
+			],
+			"id": "d661d246-8c71-4b80-86c5-1e5e8f2cccdb"
+		}
+	]
+}
